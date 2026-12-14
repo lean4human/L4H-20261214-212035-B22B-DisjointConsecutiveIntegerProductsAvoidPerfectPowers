@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r=1 时命题仍有实质内容，原刊正阈值 k=1 也在选择范围中，r=0 由正性前提排除。",
+      "clause": "block-count-and-threshold",
+      "conclusion": "Lean 要求对每个正 r 找到一个 k，使任意合规输入的总积都避开所有非平凡完全幂。",
+      "definitions": "r 是区间个数，k 是全体区间共同的最短长度下界，len i 分别记录各段自身的长度。",
+      "dependencies": "这条对应只使用自然数的正性、存在量词的作用域及 Fin r 的元素个数。",
+      "hypotheses": "稿件的 positive integer 与 Target.lean 第 4–5 行中自然数 r、k 的严格正性条件对应。",
+      "nonvacuity": "固定任意正 r、k 时可取 r 个长度恰为 k 的紧邻段，因此内层假设总有实例。",
+      "quantifiers": "原刊先量化正段数 r，再为每个 r 选择一个正整数 k，其作用域包含随后所有输入及指数。",
+      "scope_and_credit": "归功给 Paul Erdős 的原刊式（9）。Erdős–Selfridge 定理给出 r=1 的已知答案。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "反向取阈值 k+1。若首段从 1 开始，仅删去其首项 1，余段长度仍≥k 且首项变成 2。",
+      "clause": "positive-offset",
+      "conclusion": "给定原刊输入取索引端点 a_i=n_i+1、b_i=n_i+k_i，可得到同一组因子和同一总积。",
+      "definitions": "原刊 n_i 是首项减一的偏移。首项是 n_i+1，末项是 n_i+k_i，闭区间长度恰为 k_i。",
+      "dependencies": "索引固定 Lean 第 49–53 行使用自然数端点及 Icc。其 a_i+K≤b_i+1 对正阈值 K 等价于长度至少 K。索引阈值可取零，但向原刊转移时取 max(1,K) 即可。",
+      "hypotheses": "依据式后 has no solution in positive integers，原刊 n_i≥1，故实际首项≥2。",
+      "nonvacuity": "删去 1 后该段保留至少 k≥1 个因子，段数不变。正端点与不交性确保至多一段含 1。",
+      "quantifiers": "对于每个 i 同时要求偏移 n_i 为正且段长达到 k，正性约束覆盖首段在内的所有段。",
+      "scope_and_credit": "正偏移归于 Er76d 式（9）。允许首项为 1 的区间写法见固定 Formal Conjectures 声明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k_i 可以恰等于 k。Lean 的严格正阈值自动推出 len i 为正，从而排除空积对应的空区间。",
+      "clause": "block-length",
+      "conclusion": "冻结稿的下界 k_i≥k 和 Lean 的 k≤len i 逐段相同。索引 E930 的 all of length at least k 予以交叉确认。",
+      "definitions": "式（9）内层因子为 n_i+j，外层 i 标记块。对应的上限应为 k_i，因为内层 j 是乘积绑定的下标。",
+      "dependencies": "校读依据原页图像所示的乘积作用域、式（8）的段长记法和固定索引的端点长度约束。",
+      "hypotheses": "印刷页 28 的式（8）分别用 k_1、k_2 终止两段。式（9）又以第 i 段端点约束下一段，故三处印成 k_j 的段长统一读作 k_i。",
+      "nonvacuity": "取所有实际段长等于阈值即可达到长度下界，取其中一些更长也仍属原文范围。",
+      "quantifiers": "每个块均独立拥有一个正段长 k_i，它们共享同一阈值 k。允许不同块的实际段长相同。",
+      "scope_and_credit": "这项校读处理 Paul Erdős 原刊式（9）的下标笔误，首项、长度、间距与无解主张逐项保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 n_{i+1}=n_i+k_i，下一段从 b_i+1 开始。若下一段首项恰等于 b_i，则共享端点而不合规。",
+      "clause": "order-and-adjacency",
+      "conclusion": "在整数端点上，b_i<a_{i+1} 正好等价于 n_i+k_i≤n_{i+1}，故两种约束选取同一组有序段。",
+      "definitions": "第 i 段的末项 b_i=n_i+k_i，下一段首项 a_{i+1}=n_{i+1}+1，排序后不交对应 b_i<a_{i+1}。",
+      "dependencies": "任意两两不交的非空区间可按首项唯一排序。重排保持自然数乘积与实际各段长度。",
+      "hypotheses": "由于段长为正，相邻不等式使偏移严格递增。于是对 i<j 有 n_i+k_i≤n_{i+1}≤n_j。",
+      "nonvacuity": "可递推取 n_{i+1}=n_i+k_i 构成任意多紧邻段，也可以增大后续偏移留下空隙。",
+      "quantifiers": "原刊相邻约束适用于全部 1≤i<r，Lean 对所有 i<j 检查。用 j=i+1 可从两两条件取回相邻条件。",
+      "scope_and_credit": "E930 的排序约束照应原刊式（9）的后继下标，固定索引以 I₂ i < I₁ j 写同一端点判据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "段长一时内层只有下标零，所得是 n_i+1。段首段末均纳入，紧邻段也没有重复的因子项。",
+      "clause": "double-product",
+      "conclusion": "Lean 的每段乘积从 n_i+1 到 n_i+len i，段内及段间因子在总乘积中各出现一次。",
+      "definitions": "原刊 i=1,…,r 对应 Fin r，原刊内层 j=1,…,k_i 对应 Finset.range (len i) 的 j=0,…,len i−1。",
+      "dependencies": "对应依靠 Finset.univ 枚举全体 Fin r、Finset.range 的半开整数范围和自然数乘法的交换性。",
+      "hypotheses": "要求段长为正和偏移为正，再按相邻约束排序。由此每一项 n_i+j+1 都是该段应有的正整数。",
+      "nonvacuity": "例如 n_1=1、n_2=3、len_1=len_2=2，内层产生 2·3 及 4·5，总积为 120。",
+      "quantifiers": "外层乘积覆盖恰好 r 段。每个区间独立采用其自己的长度作为内层乘积范围。",
+      "scope_and_credit": "本条对应式（9）的双重乘积。式（8）与 E388 分别比较两段乘积是否相等。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数 2 和合数指数均允许，例如 64 可写成 8²、4³、2⁶。底数 1 仍可代入，正偏移使总积至少为 2，底数 0 对正积也不可能给出等式。",
+      "clause": "powers-and-no-solution",
+      "conclusion": "冻结目标要求总积 ≠ x^ℓ，对应原刊在完整输入范围内的无正整数解。索引使用 ¬ IsPower 表达同一排除。",
+      "definitions": "非平凡完全幂指某个正整数底数的整数指数 ℓ≥2 次方。对同一数成立的多种表示均在量词内。",
+      "dependencies": "Lean 的 1<l 等价于 ℓ≥2，对照固定上游 IsPower 的第 36–37 行及原刊式后说明。",
+      "hypotheses": "原图没有另列 ℓ≥2，但式后点明 r=ℓ=2 且本式推广 Selfridge 定理。ℓ=1 时取底数等于乘积就会恒有解，索引 IsPower 也明确要求 1<ℓ。",
+      "nonvacuity": "合规区间与合法指数均可取到。例如 r=1、k=1 时，单项区间 {4} 的积是 2²。",
+      "quantifiers": "每个允许的区间集合均须对所有正底数 x 与所有 ℓ≥2 排除等式。阈值在 x 和 ℓ 量化之前确定。",
+      "scope_and_credit": "E930 涵盖平方和所有更高指数。E363 的已知平方族是在固定的较短段长上否定有限性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定段长生成无穷多组等式仅覆盖有限阈值。随所需段长而更换 r 的结果也不能提供同一 r 下的无界性。",
+      "clause": "disproof-scope",
+      "conclusion": "一组符合条件的等式只排除它所达到的阈值。把一个固定段数下的最短段长做成无界才足以否证。",
+      "definitions": "任意大的最短段长即任给正整数 k，所有实际段长都≥k。见证的区间、底数和指数可随 k 变化。",
+      "dependencies": "用经典逻辑逐一否定全称、存在和蕴含，并将乘积不等式的否定改写为等式。",
+      "hypotheses": "否证见证仍需满足正偏移、排序不交、所有段长的共同下界和非平凡指数条件。",
+      "nonvacuity": "对任意阈值可构造符合长度和不交条件的区间，否证的实质是让总积成为某个非平凡完全幂。",
+      "quantifiers": "经典逻辑下，否证产生某个固定正 r，并对每个正 k 产生合规的 n、len、x、ℓ 的等式见证。",
+      "scope_and_credit": "Skałba 第 1 页定理 1 固定段长为三，第 2–3 页定理 2 允许段数变化。两条证据均属相关背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ca6c0f54fee0f3f5add6cf1ab61c2dc4f598651bf54a15f375bf10dbfbfc007",
+  "repository": "lean4human/L4H-20261214-212035-B22B-DisjointConsecutiveIntegerProductsAvoidPerfectPowers",
+  "reviewer_operation": "site-review-IufeH7KXSfS6LWbOAYurW97kV9o7_f26w8sx58ZVZU4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷页 28 式（9）逐项给出固定段数后的阈值、双重乘积、长度下界、有序闭区间和无正整数解。结合式（8）、Selfridge 定理和式后 r=ℓ=2 的上下文确定 k_i 和 ℓ≥2。冻结目标按相同的量词顺序表达全部条件。用区间端点换元、相邻条件传递性和阈值加一可与固定 E930 索引双向互推。证明原目标给出全部参数范围的排除，否证原目标给出固定段数下最短段长无界的完全幂实例。",
+  "source_digest": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b",
+  "target_id": "proposition"
+}
