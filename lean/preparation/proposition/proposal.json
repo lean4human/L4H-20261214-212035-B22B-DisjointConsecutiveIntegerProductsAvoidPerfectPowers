@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $r$, does there exist a positive integer $k$",
+      "id": "block-count-and-threshold",
+      "lean_fragment": "∀ (r : ℕ), 0 < r →\n  ∃ k : ℕ, 0 < k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $i$th block consists of $n_i+1,\\ldots,n_i+k_i$ in increasing order. Its first term is at least $2$.",
+      "id": "positive-offset",
+      "lean_fragment": "    ∀ (n len : Fin r → ℕ),\n      (∀ i : Fin r, 0 < n i ∧ k ≤ len i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个 $1\\le i\\le r$ 均有 $k_i\\ge k$",
+      "id": "block-length",
+      "lean_fragment": "      (∀ i : Fin r, 0 < n i ∧ k ≤ len i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "不等式 $n_{i+1}\\ge n_i+k_i$ 允许相邻两段紧接。",
+      "id": "order-and-adjacency",
+      "lean_fragment": "      (∀ i j : Fin r, i < j → n i + len i ≤ n j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\prod_{i=1}^{r}\\prod_{j=1}^{k_i}(n_i+j)=x^\\ell$$",
+      "id": "double-product",
+      "lean_fragment": "        (Finset.univ : Finset (Fin r)).prod\n          (fun i => (Finset.range (len i)).prod (fun j => n i + j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has no solution in positive integers $n_1,\\ldots,n_r$, $k_1,\\ldots,k_r$, $x$ and $\\ell$ with $\\ell\\ge 2$, $k_i\\ge k$ for every $1\\le i\\le r$, and $n_{i+1}\\ge n_i+k_i$ for every $1\\le i<r$?",
+      "id": "powers-and-no-solution",
+      "lean_fragment": "      ∀ (x l : ℕ), 0 < x → 1 < l →\n        (Finset.univ : Finset (Fin r)).prod\n          (fun i => (Finset.range (len i)).prod (fun j => n i + j + 1)) ≠ x ^ l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "否证须给出一个固定段数，并在最短段长任意大时仍能构造完全幂。",
+      "id": "disproof-scope",
+      "lean_fragment": "∀ (r : ℕ), 0 < r →\n  ∃ k : ℕ, 0 < k ∧\n    ∀ (n len : Fin r → ℕ),\n      (∀ i : Fin r, 0 < n i ∧ k ≤ len i) →\n      (∀ i j : Fin r, i < j → n i + len i ≤ n j) →\n      ∀ (x l : ℕ), 0 < x → 1 < l →\n        (Finset.univ : Finset (Fin r)).prod\n          (fun i => (Finset.range (len i)).prod (fun j => n i + j + 1)) ≠ x ^ l",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f684ab1f1352c144313b4ff5b24366bd4bb3b8a",
+  "reading": {
+    "en": {
+      "contribution": "The formal target gives a single minimum length for every fixed block count and asks whether it excludes every nontrivial perfect power. A disproof would exhibit one block count that admits such powers at arbitrarily large minimum lengths.",
+      "credit": "Paul Erdős posed the question in equation (9) of the 1976 proceedings. Erdős and Selfridge proved the one-block case. Skałba records Sastry’s two-block square construction at length three. The Formal Conjectures Authors stated the indexed question in Lean.",
+      "motivation": "Erdős asked whether the one-block exclusion of perfect powers extends to any fixed number of disjoint blocks once each block is sufficiently long.",
+      "statement": "For every positive integer $r$, does there exist a positive integer $k$ such that the equation\n$$\\prod_{i=1}^{r}\\prod_{j=1}^{k_i}(n_i+j)=x^\\ell$$\nhas no solution in positive integers $n_1,\\ldots,n_r$, $k_1,\\ldots,k_r$, $x$ and $\\ell$ with $\\ell\\ge 2$, $k_i\\ge k$ for every $1\\le i\\le r$, and $n_{i+1}\\ge n_i+k_i$ for every $1\\le i<r$?",
+      "title": "Perfect Powers from Disjoint Intervals of Consecutive Integers (Erdős Problem 930)"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个段数要求一个共同的最短段长阈值，以排除任意非平凡完全幂。否证需要固定一个段数，并对任意大的最短段长找到相应反例。",
+      "credit": "Paul Erdős 在 1976 年出版的论文集式（9）中提出此问。Erdős 与 Selfridge 证明了单段情形。Skałba 记录了 Sastry 用两个长度为三的区间构造平方的方法。Formal Conjectures 作者给出了索引的 Lean 陈述。",
+      "motivation": "Erdős 问，固定不交区间的段数之后，能否让各段都足够长，从而把单段的完全幂排除结果推广到多段。",
+      "statement": "对每个正整数 $r$，是否存在正整数 $k$，使方程\n$$\\prod_{i=1}^{r}\\prod_{j=1}^{k_i}(n_i+j)=x^\\ell$$\n在下列条件下无正整数解 $n_1,\\ldots,n_r$、$k_1,\\ldots,k_r$、$x$ 和 $\\ell$？要求 $\\ell\\ge 2$，每个 $1\\le i\\le r$ 均有 $k_i\\ge k$，每个 $1\\le i<r$ 均有 $n_{i+1}\\ge n_i+k_i$。",
+      "title": "不交连续整数区间的完全幂乘积（Erdős 问题 930）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-212035-B22B-DisjointConsecutiveIntegerProductsAvoidPerfectPowers",
+  "review_scope": {
+    "boundary_cases": "相邻偏移等于前段末项时两段连续且不共享端点。r=1 时相邻和两两约束均为空，单段定理给 k=2。k=1 容许单项，原刊又允许等长的多段。所有 ℓ≥2 均受量化，同一个值的多种幂表示各自受排除。",
+    "correspondence": {
+      "conclusion": "对固定 r，存在一个同时适用于所有允许的区间和所有 ℓ ≥ 2 的 k，使乘积不等于 x^ℓ。其逻辑否定要求同一个正 r 的任意正阈值都有一组达到该阈值的等式见证。",
+      "correspondence": "原刊区间取端点 a_i=n_i+1、b_i=n_i+k_i，与索引的闭区间积一致。索引若提供阈值 K，取 max(1,K) 即适用于原刊。反向从原刊阈值 k 取索引阈值 k+1，删去首段可能含有的 1，首段仍长至少 k，总积、段数和不交关系保持。Lean 配置涵盖原刊全命题的真假两种方向。",
+      "definitions": "第 i 段是闭整数区间 [n_i+1,n_i+k_i]，长度 k_i。Fin r 重编号原刊的 1 至 r。Finset.range (len i) 的下标 j 从 0 到 len i−1，经 j+1 对应原刊内层乘积的 1 至 k_i。",
+      "hypotheses": "段数、阈值、偏移与底数均为正整数。长度满足 k_i ≥ k，指数满足 ℓ ≥ 2。每段按首项排序，相邻约束 n_{i+1} ≥ n_i+k_i 等价于 Lean 的 i<j 时 n_i+len_i ≤ n_j。",
+      "reviewer": "site-review-IufeH7KXSfS6LWbOAYurW97kV9o7_f26w8sx58ZVZU4",
+      "scope": "审核覆盖原刊式（9）、E930 索引及固定 Lean 声明、当前冻结双语稿、同版管理详情及本机 KaTeX 渲染。E363、E388、E931 和单段定理用于划定范围。证明与题仓 CI 留待对应验证。",
+      "source_statement": "原刊印刷页 28（PDF 第 4 页）式（9）及紧邻上下文提出正整数段数下的阈值问题。依同页式（8）的分段长度、内外乘积的索引作用域、索引 E930 和固定 Lean 声明，把印刷的 k_j 读作第 i 段的 k_i。非平凡指数由 Selfridge 定理、式后 r = ℓ = 2 和索引 IsPower 共同确定。"
+    },
+    "dependencies": "冻结 Target.lean 第 1 行导入 Mathlib，第 3–12 行用 ℕ、Fin、Finset.univ、Finset.range 和自然数幂写出闭合命题。固定 Formal Conjectures 声明用于对照语义，审核的索引等价仅用端点换元和整数 1 的乘法单位性质。",
+    "domains": "所有因子、底数和段的端点为正整数。原刊正偏移使首项至少为 2。索引版本从正端点建闭区间，允许首项为 1。取正阈值使区间非空，积为正使索引 IsPower 的自然数底 0 无法满足等式。",
+    "nonvacuity": "对任意正 r、k，取全体段长为 k 并令 n_i=1+(i−1)k，可得到从 2 开始的 r 个两两不交紧邻段。任意正阈值下均存在可用输入，否证中的等式仍需实际构造。",
+    "preparer": "site-publication-3f684ab1f1352c144313b4ff5b24366bd4bb3b8a",
+    "reviewer": "site-review-IufeH7KXSfS6LWbOAYurW97kV9o7_f26w8sx58ZVZU4",
+    "source_sha256": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b",
+    "target_digest": "1d799e474d2da4f090e66edc0e2d8525fd626653ce748f41cb2611cbf468bd50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 28, equation (9) in the 1976 Manitoba proceedings. The equation is on PDF page 4.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the general question. Erdős and Selfridge proved the one-block case. K. R. S. Sastry's square construction, recorded by Mariusz Skałba, gives two disjoint blocks of length three. The Formal Conjectures Authors stated the indexed problem in Lean.",
+    "revision": "3f684ab1f1352c144313b4ff5b24366bd4bb3b8a",
+    "sha256": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b"
+  },
+  "source_digest": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b",
+  "sources": {
+    "README.md": {
+      "sha256": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (r : ℕ), 0 < r →\n  ∃ k : ℕ, 0 < k ∧\n    ∀ (n len : Fin r → ℕ),\n      (∀ i : Fin r, 0 < n i ∧ k ≤ len i) →\n      (∀ i j : Fin r, i < j → n i + len i ≤ n j) →\n      ∀ (x l : ℕ), 0 < x → 1 < l →\n        (Finset.univ : Finset (Fin r)).prod\n          (fun i => (Finset.range (len i)).prod (fun j => n i + j + 1)) ≠ x ^ l\n)\n",
+    "state": "preparing",
+    "target_digest": "1d799e474d2da4f090e66edc0e2d8525fd626653ce748f41cb2611cbf468bd50"
+  },
+  "target_id": "proposition"
+}
