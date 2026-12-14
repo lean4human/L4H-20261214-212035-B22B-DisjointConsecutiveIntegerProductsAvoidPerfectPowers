@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1d799e474d2da4f090e66edc0e2d8525fd626653ce748f41cb2611cbf468bd50",
-      "source": {
-        "revision": "3f684ab1f1352c144313b4ff5b24366bd4bb3b8a",
-        "path": "README.md",
-        "sha256": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 28, equation (9) in the 1976 Manitoba proceedings. The equation is on PDF page 4.",
-        "prior_credit": "Paul Erdős posed the general question. Erdős and Selfridge proved the one-block case. K. R. S. Sastry's square construction, recorded by Mariusz Skałba, gives two disjoint blocks of length three. The Formal Conjectures Authors stated the indexed problem in Lean."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $r$, does there exist a positive integer $k$ such that the equation\n$$\\prod_{i=1}^{r}\\prod_{j=1}^{k_i}(n_i+j)=x^\\ell$$\nhas no solution in positive integers $n_1,\\ldots,n_r$, $k_1,\\ldots,k_r$, $x$ and $\\ell$ with $\\ell\\ge 2$, $k_i\\ge k$ for every $1\\le i\\le r$, and $n_{i+1}\\ge n_i+k_i$ for every $1\\le i<r$?",
@@ -35,7 +23,43 @@
           "title": "不交连续整数区间的完全幂乘积（Erdős 问题 930）",
           "value": "形式命题对每个段数固定一个段长阈值。证明须排除越过该阈值的所有非平凡完全幂。否证须给出一个固定段数，并在最短段长任意大时仍能构造完全幂。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "相邻偏移等于前段末项时两段连续且不共享端点。r=1 时相邻和两两约束均为空，单段定理给 k=2。k=1 容许单项，原刊又允许等长的多段。所有 ℓ≥2 均受量化，同一个值的多种幂表示各自受排除。",
+        "correspondence": {
+          "conclusion": "对固定 r，存在一个同时适用于所有允许的区间和所有 ℓ ≥ 2 的 k，使乘积不等于 x^ℓ。其逻辑否定要求同一个正 r 的任意正阈值都有一组达到该阈值的等式见证。",
+          "correspondence": "原刊区间取端点 a_i=n_i+1、b_i=n_i+k_i，与索引的闭区间积一致。索引若提供阈值 K，取 max(1,K) 即适用于原刊。反向从原刊阈值 k 取索引阈值 k+1，删去首段可能含有的 1，首段仍长至少 k，总积、段数和不交关系保持。Lean 配置涵盖原刊全命题的真假两种方向。",
+          "definitions": "第 i 段是闭整数区间 [n_i+1,n_i+k_i]，长度 k_i。Fin r 重编号原刊的 1 至 r。Finset.range (len i) 的下标 j 从 0 到 len i−1，经 j+1 对应原刊内层乘积的 1 至 k_i。",
+          "hypotheses": "段数、阈值、偏移与底数均为正整数。长度满足 k_i ≥ k，指数满足 ℓ ≥ 2。每段按首项排序，相邻约束 n_{i+1} ≥ n_i+k_i 等价于 Lean 的 i<j 时 n_i+len_i ≤ n_j。",
+          "reviewer": "site-review-IufeH7KXSfS6LWbOAYurW97kV9o7_f26w8sx58ZVZU4",
+          "scope": "审核覆盖原刊式（9）、E930 索引及固定 Lean 声明、当前冻结双语稿、同版管理详情及本机 KaTeX 渲染。E363、E388、E931 和单段定理用于划定范围。证明与题仓 CI 留待对应验证。",
+          "source_statement": "原刊印刷页 28（PDF 第 4 页）式（9）及紧邻上下文提出正整数段数下的阈值问题。依同页式（8）的分段长度、内外乘积的索引作用域、索引 E930 和固定 Lean 声明，把印刷的 k_j 读作第 i 段的 k_i。非平凡指数由 Selfridge 定理、式后 r = ℓ = 2 和索引 IsPower 共同确定。"
+        },
+        "dependencies": "冻结 Target.lean 第 1 行导入 Mathlib，第 3–12 行用 ℕ、Fin、Finset.univ、Finset.range 和自然数幂写出闭合命题。固定 Formal Conjectures 声明用于对照语义，审核的索引等价仅用端点换元和整数 1 的乘法单位性质。",
+        "domains": "所有因子、底数和段的端点为正整数。原刊正偏移使首项至少为 2。索引版本从正端点建闭区间，允许首项为 1。取正阈值使区间非空，积为正使索引 IsPower 的自然数底 0 无法满足等式。",
+        "evidence": {
+          "audit_sha256": "6d32fe5e9a85c4fc91e216198f7dafb402f0b61c0818a1834ea39c9953d743a6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ca6c0f54fee0f3f5add6cf1ab61c2dc4f598651bf54a15f375bf10dbfbfc007"
+        },
+        "nonvacuity": "对任意正 r、k，取全体段长为 k 并令 n_i=1+(i−1)k，可得到从 2 开始的 r 个两两不交紧邻段。任意正阈值下均存在可用输入，否证中的等式仍需实际构造。",
+        "preparer": "site-publication-3f684ab1f1352c144313b4ff5b24366bd4bb3b8a",
+        "reviewer": "site-review-IufeH7KXSfS6LWbOAYurW97kV9o7_f26w8sx58ZVZU4",
+        "source_sha256": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b",
+        "target_digest": "1d799e474d2da4f090e66edc0e2d8525fd626653ce748f41cb2611cbf468bd50"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 28, equation (9) in the 1976 Manitoba proceedings. The equation is on PDF page 4.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the general question. Erdős and Selfridge proved the one-block case. K. R. S. Sastry's square construction, recorded by Mariusz Skałba, gives two disjoint blocks of length three. The Formal Conjectures Authors stated the indexed problem in Lean.",
+        "revision": "3f684ab1f1352c144313b4ff5b24366bd4bb3b8a",
+        "sha256": "9e7708e06358c99d9923ab8826041d2e85af52182d1eeafeefe5f37e36bf316b"
+      },
+      "state": "ready",
+      "target_digest": "1d799e474d2da4f090e66edc0e2d8525fd626653ce748f41cb2611cbf468bd50"
     }
   }
 }
